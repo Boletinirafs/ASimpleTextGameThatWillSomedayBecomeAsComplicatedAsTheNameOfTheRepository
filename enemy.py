@@ -1,3 +1,6 @@
+import json
+from random import randint
+
 class Enemy:
     pass
 
@@ -24,4 +27,27 @@ class Bandit(Enemy):
         Bandit.nextId += 1
 
 enemyClasses = Enemy.__subclasses__()
+
+class Entities:
+
+    with open('nameVariation.json','r') as document:
+        data = json.load(document)
+        namesVariations = data['names']
+        randomName = namesVariations[randint(0,len(namesVariations)-1)]
+
+    @staticmethod
+    def spawnEnemy(type):
+        newEntity = type()
+        newEntity.name = f'{newEntity.name} {Entities.randomName}'
+        return newEntity
+
+    @staticmethod
+    def spawnRandomEnemy():
+        choice = enemyClasses[randint(1,len(enemyClasses))-1]
+        newEntity = choice()
+        newEntity.name = f'{newEntity.name} {Entities.randomName}'
+        return newEntity
+
+
+
 
