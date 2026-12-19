@@ -26,11 +26,11 @@ class Bandit(Enemy):
         self.id = f'Bd-{Bandit.nextId}'
         Bandit.nextId += 1
 
-enemyClasses = Enemy.__subclasses__()
+enemySubClasses = Enemy.__subclasses__()
 
 class Entities:
 
-    with open('nameVariation.json','r') as document:
+    with open('data/nameVariation.json','r') as document:
         data = json.load(document)
         namesVariations = data['names']
         randomName = namesVariations[randint(0,len(namesVariations)-1)]
@@ -43,11 +43,8 @@ class Entities:
 
     @staticmethod
     def spawnRandomEnemy():
-        choice = enemyClasses[randint(1,len(enemyClasses))-1]
+        choice = enemySubClasses[randint(1,len(enemySubClasses))-1]
         newEntity = choice()
         newEntity.name = f'{newEntity.name} {Entities.randomName}'
         return newEntity
-
-
-
 
