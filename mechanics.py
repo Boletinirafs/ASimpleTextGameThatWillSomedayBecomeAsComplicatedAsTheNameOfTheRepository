@@ -1,4 +1,14 @@
 from random import randint
+import os
+from pynput import keyboard
+
+class ForcedExit:
+
+    def on_press(key):
+        if key == keyboard.Key.esc:
+            os._exit(0)
+
+    listener = keyboard.Listener(on_press=on_press).start()
 
 class Dice:
 
@@ -65,27 +75,5 @@ class Adventure:
             print('------------')
 
         self.confidenceIncrease()
+        print(self.confidence)
 
-
-startAdventure = Adventure()
-
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
-startAdventure.lookForTrouble()
